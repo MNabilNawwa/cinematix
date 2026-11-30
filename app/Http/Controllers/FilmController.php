@@ -7,9 +7,19 @@ use Illuminate\Http\Request;
 
 class FilmController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $films = Film::latest()->paginate(10);
+        $films = Film::query()
+            ->when($request->filled('q'), function ($query) use ($request) {
+                $query->where(function ($sub) use ($request) {
+                    $sub->where('judul', 'like', '%' . $request->q . '%')
+                        ->orWhere('genre', 'like', '%' . $request->q . '%');
+                });
+            })
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
         return view('films.index', compact('films'));
     }
 

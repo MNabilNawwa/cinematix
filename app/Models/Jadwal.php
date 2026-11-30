@@ -22,4 +22,14 @@ class Jadwal extends Model
     {
         return $this->hasMany(Pemesanan::class);
     }
+
+    // Pemakaian di view: $jadwal->sisa_kursi
+    public function getSisaKursiAttribute(): int
+    {
+        $terpesan = $this->pemesanans()
+            ->where('status', '!=', 'dibatalkan')
+            ->sum('jumlah_tiket');
+
+        return max(0, $this->studio->kapasitas - $terpesan);
+    }
 }
