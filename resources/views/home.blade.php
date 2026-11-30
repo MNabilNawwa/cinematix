@@ -13,7 +13,9 @@
         <a href="{{ route('register') }}" class="btn btn-primary btn-lg me-2">Daftar Sekarang</a>
         <a href="{{ route('login') }}" class="btn btn-outline-orange btn-lg">Masuk</a>
     @else
-        <a href="{{ route('films.index') }}" class="btn btn-primary btn-lg">Kelola Film</a>
+        @if (auth()->user()->isAdmin())
+            <a href="{{ route('films.index') }}" class="btn btn-primary btn-lg">Kelola Film</a>
+        @endif
     @endguest
 </section>
 

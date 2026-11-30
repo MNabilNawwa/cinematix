@@ -24,14 +24,14 @@
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Beranda</a>
                     </li>
-                    @auth
+                    @if (auth()->check() && auth()->user()->isAdmin())
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('films.*') ? 'active' : '' }}" href="{{ route('films.index') }}">Film</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('studios.*') ? 'active' : '' }}" href="{{ route('studios.index') }}">Studio</a>
                         </li>
-                    @endauth
+                    @endif
                 </ul>
 
                 <div class="d-flex align-items-center gap-2">
@@ -64,6 +64,4 @@
         &copy; 2026 Cinematix. Tiket bioskop online.
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+    <script src="https://cdn.jsdelivr.net/npm/b
