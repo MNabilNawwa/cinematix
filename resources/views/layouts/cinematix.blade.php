@@ -10,6 +10,10 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container">
             <a class="navbar-brand fw-bold" href="{{ route('films.index') }}">Cinematix</a>
+            <div class="navbar-nav flex-row gap-3 me-auto ms-3">
+    <a class="nav-link" href="{{ route('films.index') }}">Film</a>
+    <a class="nav-link" href="{{ route('studios.index') }}">Studio</a>
+</div>
             <div class="d-flex align-items-center gap-3">
                 <span class="text-white-50">{{ auth()->user()->name }}</span>
                 <form method="POST" action="{{ route('logout') }}">
