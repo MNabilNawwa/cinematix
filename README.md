@@ -9,7 +9,9 @@
 - **CRUD Film** *(Admin)*: Tambah, lihat, ubah, dan hapus data film beserta pencarian.
 - **CRUD Studio** *(Admin)*: Tambah, lihat, ubah, dan hapus data studio beserta kapasitas kursi.
 - **CRUD Jadwal Tayang** *(Admin)*: Pengelolaan jadwal film per studio, tanggal, jam, harga tiket, serta pemantauan sisa kursi.
-- **CRUD Pemesanan Tiket** *(User & Admin)*: Pemesanan tiket berdasarkan jadwal yang tersedia, perhitungan total harga otomatis, validasi sisa kursi, serta pengelolaan status pemesanan (`pending`, `dibayar`, `dibatalkan`).
+- **Pemesanan Tiket** *(User)*: Pengguna memilih film dan jadwal tayang, lalu melakukan checkout. Total harga dihitung otomatis dan pesanan ditolak jika melebihi sisa kursi. Setelah pemesanan berhasil, pengguna dapat melihat tiketnya.
+- **Pembatalan Pesanan** *(User & Admin)*: Pengguna dapat mengajukan pembatalan pesanan, kemudian admin menyetujui atau menolak pengajuan tersebut.
+- **Kelola Pemesanan** *(Admin)*: Admin memantau dan mengelola seluruh pemesanan tiket serta memproses pengajuan pembatalan.
 - **Keamanan & Validasi**: Validasi input server-side di setiap form serta proteksi CSRF (`@csrf`).
 
 ## Teknologi yang Digunakan
@@ -21,8 +23,8 @@
 ## Cara Menjalankan Aplikasi
 1. Clone repository ini:
    ```bash
-   git clone <url-repository-github>
-   cd cinematix-main
+   git clone https://github.com/MNabilNawwa/cinematix.git
+   cd cinematix
    ```
 2. Install dependency PHP dan Node.js:
    ```bash
@@ -41,6 +43,10 @@
    Akun admin default dari seeder:
    - Email: `admin@cinematix.test`
    - Password: `password`
+
+   Akun user default dari seeder:
+   - Email: `customer@cinematix.test`
+   - Password: `password`
 5. Jalankan server pengembangan Laravel:
    ```bash
    php artisan serve
@@ -48,5 +54,5 @@
 6. Buka aplikasi melalui browser di `http://127.0.0.1:8000`.
 
 ## Nama Anggota Kelompok
-1. **[Nama Lengkap Anggota 1]** — NIM: `[NIM Anggota 1]` — Kelas: `[Kelas]`
-2. **[Rizal Nurfazri]** — NIM: `[10124456]]` — Kelas: `[IF-5]`
+1. **Muhammad Nabil Nawwafi** — NIM: `10124171` — Kelas: `IF-5`
+2. **Rizal Nurfazri** — NIM: `10124456` — Kelas: `IF-5`
