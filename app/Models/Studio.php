@@ -12,4 +12,4 @@ class Studio extends Model
     {
         return $this->hasMany(Jadwal::class);
     }
-}
+}   
