@@ -30,9 +30,14 @@ class User extends Authenticatable
         ];
     }
     public function isAdmin(): bool
-{
-    return $this->role === 'admin';
-}
+    {
+        return $this->role === 'admin';
+    }
+
+    public function isCustomer(): bool
+    {
+        return ! $this->isAdmin();
+    }
     public function pemesanans()
     {
         return $this->hasMany(Pemesanan::class);

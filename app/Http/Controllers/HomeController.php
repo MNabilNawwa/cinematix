@@ -16,7 +16,8 @@ class HomeController extends Controller
             ->get();
 
         $genres = Film::select('genre')->distinct()->orderBy('genre')->pluck('genre');
+        $promoFilms = Film::latest()->get();
 
-        return view('home', compact('films', 'genres'));
+        return view('home', compact('films', 'genres', 'promoFilms'));
     }
 }

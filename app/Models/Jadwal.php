@@ -28,8 +28,27 @@ class Jadwal extends Model
     {
         $terpesan = $this->pemesanans()
             ->where('status', '!=', 'dibatalkan')
+            ->whereNull('kursi_direset_at')
             ->sum('jumlah_tiket');
 
         return max(0, $this->studio->kapasitas - $terpesan);
+    }
+
+    /**
+     * Daftar kode kursi yang sudah dibooking/terjual pada jadwal ini (dan belum direset).
+     *
+     * @return array<int, string>
+     */
+    public function kursiTerjual(): array
+    {
+        return $this->pemesanans()
+            ->where('status', '!=', 'dibatalkan')
+            ->whereNull('kursi_direset_at')
+            ->whereNotNull('kursi')
+            ->pluck('kursi')
+            ->flatten()
+            ->filter()
+            ->values()
+            ->all();
     }
 }

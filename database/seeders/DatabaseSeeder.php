@@ -19,9 +19,19 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        User::firstOrCreate(
+            ['email' => 'customer@cinematix.test'],
+            [
+                'name' => 'Customer Cinematix',
+                'password' => Hash::make('password'),
+                'role' => 'customer',
+            ]
+        );
+
         $this->call([
             FilmSeeder::class,
             StudioSeeder::class,
+            JadwalSeeder::class,
         ]);
     }
 }

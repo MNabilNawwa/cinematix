@@ -35,7 +35,7 @@
                         <td>{{ $films->firstItem() + $loop->index }}</td>
                         <td>
                             @if ($film->poster)
-                                <img src="{{ $film->poster }}" class="thumb" alt="{{ $film->judul }}">
+                                <img src="{{ $film->poster }}" referrerpolicy="no-referrer" class="thumb" alt="{{ $film->judul }}">
                             @else
                                 <div class="thumb-empty"><i class="bi bi-film"></i></div>
                             @endif
@@ -44,6 +44,9 @@
                         <td><span class="badge badge-cx">{{ $film->genre }}</span></td>
                         <td>{{ $film->durasi }} menit</td>
                         <td class="text-end">
+                            <a href="{{ route('jadwals.create', ['film_id' => $film->id]) }}" class="btn btn-sm btn-primary">
+                                <i class="bi bi-broadcast"></i> Rilis Tayang
+                            </a>
                             <a href="{{ route('films.edit', $film) }}" class="btn btn-sm btn-outline-light">
                                 <i class="bi bi-pencil-square"></i> Edit
                             </a>

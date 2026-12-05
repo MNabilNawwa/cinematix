@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Cinematix</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-cinematix.png') }}">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
@@ -12,8 +13,8 @@
 <body class="d-flex flex-column min-vh-100">
     <nav class="navbar navbar-expand-lg navbar-dark navbar-cinema sticky-top">
         <div class="container">
-            <a class="navbar-brand brand" href="{{ route('home') }}">
-                <i class="bi bi-film text-orange me-1"></i>CINEMA<span>TIX</span>
+            <a class="navbar-brand brand d-flex align-items-center" href="{{ route('home') }}">
+                <img src="{{ asset('images/logo-cinematix.png') }}" alt="Cinematix" width="28" height="28" class="me-2">CINEMA<span>TIX</span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
                 <span class="navbar-toggler-icon"></span>
@@ -30,6 +31,20 @@
                         </li>
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('studios.*') ? 'active' : '' }}" href="{{ route('studios.index') }}">Studio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('jadwals.*') ? 'active' : '' }}" href="{{ route('jadwals.index') }}">Jadwal</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('keuangan.*') ? 'active' : '' }}" href="{{ route('keuangan.index') }}">Keuangan</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('pemesanans.*') ? 'active' : '' }}" href="{{ route('pemesanans.index') }}">Pembatalan</a>
+                        </li>
+                    @endif
+                    @if (auth()->check() && auth()->user()->isCustomer())
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('pemesanans.*') || request()->routeIs('checkout.*') ? 'active' : '' }}" href="{{ route('pemesanans.index') }}">Tiket Saya</a>
                         </li>
                     @endif
                 </ul>

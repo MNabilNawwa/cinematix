@@ -58,7 +58,7 @@ class FilmController extends Controller
             'genre'    => 'required|string|max:100',
             'durasi'   => 'required|integer|min:1|max:600',
             'sinopsis' => 'nullable|string',
-            'poster'   => 'nullable|url|max:255',
+            'poster'   => 'nullable|string|max:500',
         ]);
     }
 }
